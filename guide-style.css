@@ -778,6 +778,21 @@ button {
     color: var(--color-text-secondary);
 }
 
+.footer-icp {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-icp a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-icp a:hover {
+    color: var(--color-text);
+}
+
 .footer-links {
     display: flex;
     gap: 20px;

@@ -246,4 +246,121 @@ document.addEventListener('DOMContentLoaded', () => {
 
         resetTimer();
     }
+
+    // App markets — 应用市场下载区块
+    // status: online=已上线（显示链接按钮 + 二维码）| reviewing=审核中（占位）| pending=申请中（占位）
+    // 上架后把对应条目的 status 改为 'online' 并填 url / qr（二维码图片放 imgs/ 下）
+    const MARKET_STORES = [
+        {
+            name: '腾讯应用宝',
+            desc: '应用宝客户端 / 微信、QQ 扫码',
+            status: 'online',
+            url: 'https://a.app.qq.com/o/simple.jsp?pkgname=com.videobrowser.app',
+            qr: 'imgs/qr-yingyongbao.png'
+        },
+        {
+            name: '华为应用市场',
+            desc: 'HarmonyOS / 华为手机',
+            status: 'online',
+            url: 'https://appgallery.cloud.huawei.com/appDetail?pkgName=com.videobrowser.app&detailType=0&callType=AGDLINK',
+            qr: 'imgs/qr-huawei.png'
+        },
+        {
+            name: 'OPPO 软件商店',
+            desc: 'OPPO / 一加 / 真我手机',
+            status: 'online',
+            url: 'https://adsfs.heytapimage.com/mp/app/union/AN/index.html?pkg=com.videobrowser.app',
+            qr: 'imgs/qr-oppo.png'
+        },
+        {
+            name: 'vivo 应用商店',
+            desc: 'vivo / iQOO 手机',
+            status: 'pending',
+            url: '',
+            qr: ''
+        },
+        {
+            name: '360 手机助手',
+            desc: '360 手机助手客户端',
+            status: 'pending',
+            url: '',
+            qr: ''
+        }
+    ];
+
+    const marketGrid = document.getElementById('marketGrid');
+    if (marketGrid) {
+        const STATUS_TEXT = { online: '已上线', reviewing: '审核中', pending: '申请中' };
+        const PLACEHOLDER_TEXT = { reviewing: '审核中，即将上架', pending: '申请中，敬请期待' };
+
+        MARKET_STORES.forEach((store) => {
+            const card = document.createElement('div');
+            card.className = `market-card market-card--${store.status}`;
+
+            const head = document.createElement('div');
+            head.className = 'market-card-head';
+            const name = document.createElement('span');
+            name.className = 'market-name';
+            name.textContent = store.name;
+            const badge = document.createElement('span');
+            badge.className = `market-badge market-badge--${store.status}`;
+            badge.textContent = STATUS_TEXT[store.status] || store.status;
+            head.appendChild(name);
+            head.appendChild(badge);
+            card.appendChild(head);
+
+            if (store.desc) {
+                const desc = document.createElement('p');
+                desc.className = 'market-desc';
+                desc.textContent = store.desc;
+                card.appendChild(desc);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'market-body';
+
+            if (store.status === 'online' && store.url) {
+                if (store.qr) {
+                    const qrWrap = document.createElement('div');
+                    const qrBox = document.createElement('div');
+                    qrBox.className = 'market-qr';
+                    const qrImg = document.createElement('img');
+                    qrImg.src = store.qr;
+                    qrImg.alt = `${store.name}下载二维码`;
+                    qrImg.loading = 'lazy';
+                    qrBox.appendChild(qrImg);
+                    const tip = document.createElement('div');
+                    tip.className = 'market-qr-tip';
+                    tip.textContent = '扫码下载';
+                    qrWrap.appendChild(qrBox);
+                    qrWrap.appendChild(tip);
+                    body.appendChild(qrWrap);
+                }
+
+                const actions = document.createElement('div');
+                actions.className = 'market-actions';
+                const btn = document.createElement('a');
+                btn.className = 'market-btn';
+                btn.href = store.url;
+                btn.target = '_blank';
+                btn.rel = 'noopener';
+                btn.textContent = '前往下载';
+                actions.appendChild(btn);
+                body.appendChild(actions);
+            } else {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'market-placeholder';
+                const dot = document.createElement('span');
+                dot.className = 'market-placeholder-dot';
+                const txt = document.createElement('span');
+                txt.textContent = PLACEHOLDER_TEXT[store.status] || '敬请期待';
+                placeholder.appendChild(dot);
+                placeholder.appendChild(txt);
+                body.appendChild(placeholder);
+            }
+
+            card.appendChild(body);
+            marketGrid.appendChild(card);
+        });
+    }
 });
